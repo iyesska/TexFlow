@@ -1,5 +1,6 @@
 import path from "node:path";
 
+import { E2E_BASE_PATH } from "./support/env";
 import { expect, test, type Page } from "./support/fixtures";
 
 const editor = (page: Page) => page.getByRole("textbox", { name: "Editor Markdown" });
@@ -95,7 +96,9 @@ test("adds an image to the document and keeps it after a reload", async ({ page 
   // Served by the application, from the image stored with the document.
   await expect(image).toHaveAttribute(
     "src",
-    /^\/api\/documents\/[a-z0-9]+\/assets\/diagrama-de-prueba\.png$/,
+    new RegExp(
+      `^${E2E_BASE_PATH}/api/documents/[a-z0-9]+/assets/diagrama-de-prueba\\.png$`,
+    ),
   );
   await expect(preview(page).locator("figcaption")).toHaveText("Diagrama de prueba");
   // The image really decoded: it has its natural size.
