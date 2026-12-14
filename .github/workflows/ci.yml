@@ -46,7 +46,9 @@ jobs:
       - name: Allow the sandbox to create namespaces
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Install Tectonic and its LaTeX packages
-        run: sudo scripts/setup-tectonic.sh && sudo chmod -R a+rX /var/cache/texflow
+        # `bash` explicitly: the executable bit does not survive a Windows checkout,
+        # which is where this repository is maintained.
+        run: sudo bash scripts/setup-tectonic.sh && sudo chmod -R a+rX /var/cache/texflow
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
