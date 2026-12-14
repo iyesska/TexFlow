@@ -183,7 +183,7 @@ export function SaveIndicator() {
       {status === "signed-out" ? (
         <Button variant="outline" size="xs" asChild>
           {/* A new tab, so the unsaved work here stays; it is saved once signed in. */}
-          <a href="/login?next=/documents" target="_blank" rel="noopener">
+          <a href="/texflow/login?next=/texflow/documents" target="_blank" rel="noopener">
             Iniciar sesión
           </a>
         </Button>
