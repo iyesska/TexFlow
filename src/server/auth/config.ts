@@ -10,7 +10,9 @@ const ACCOUNT_PAGES = new Set(["/login", "/signup", "/texflow/login", "/texflow/
 const THIRTY_DAYS = 30 * 24 * 60 * 60;
 
 export const authConfig = {
-  pages: { signIn: "/texflow/login" },
+  // Without the base path: Auth.js resolves this against the origin and the proxy
+  // layer adds /texflow, so writing it here too produced /texflow/texflow/login.
+  pages: { signIn: "/login" },
   // Sign-in with a password requires session tokens rather than database sessions.
   session: { strategy: "jwt", maxAge: THIRTY_DAYS },
   providers: [],
