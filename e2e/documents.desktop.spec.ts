@@ -4,19 +4,21 @@ const editor = (page: Page) => page.getByRole("textbox", { name: "Editor Markdow
 const saved = (page: Page) => page.getByRole("status").filter({ hasText: "Guardado" });
 
 async function documentMarkdown(page: Page, id: string): Promise<string> {
-  const response = await page.request.get(`/api/documents/${id}`);
+  const response = await page.request.get(`/texflow/api/documents/${id}`);
   return (await response.json()).document.markdown;
 }
 
 /** The text of the document's version with this name, or null if there is none. */
 async function versionMarkdown(page: Page, id: string, label: string) {
-  const list = await page.request.get(`/api/documents/${id}/versions`);
+  const list = await page.request.get(`/texflow/api/documents/${id}/versions`);
   const { versions } = (await list.json()) as {
     versions: { id: string; label: string }[];
   };
   const version = versions.find((each) => each.label === label);
   if (!version) return null;
-  const one = await page.request.get(`/api/documents/${id}/versions/${version.id}`);
+  const one = await page.request.get(
+    `/texflow/api/documents/${id}/versions/${version.id}`,
+  );
   return (await one.json()).version.markdown as string;
 }
 
@@ -59,7 +61,7 @@ test("asks which version stays when another tab saved first", async ({
   await expect(editor(page)).toBeVisible();
 
   const other = await context.newPage();
-  await other.goto(`/documents/${id}`);
+  await other.goto(`/texflow/documents/${id}`);
   await editor(other).click();
   await other.keyboard.press("Control+End");
   await other.keyboard.type(" Desde la otra pestaña.");
@@ -95,7 +97,7 @@ test("loads the other version when asked to", async ({ page, context, openDocume
   await expect(editor(page)).toBeVisible();
 
   const other = await context.newPage();
-  await other.goto(`/documents/${id}`);
+  await other.goto(`/texflow/documents/${id}`);
   await editor(other).click();
   await other.keyboard.press("Control+End");
   await other.keyboard.type(" La buena.");

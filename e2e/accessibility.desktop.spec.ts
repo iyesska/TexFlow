@@ -56,10 +56,10 @@ for (const theme of ["dark", "light"] as const) {
         window.localStorage.setItem("theme", value);
       }, theme);
       const page = await context.newPage();
-      await page.goto("/login");
+      await page.goto("/texflow/login");
       await expect(page.getByRole("button", { name: "Iniciar sesión" })).toBeVisible();
       await audit(page);
-      await page.goto("/signup");
+      await page.goto("/texflow/signup");
       await expect(page.getByRole("button", { name: "Crear cuenta" })).toBeVisible();
       await audit(page);
       await context.close();
@@ -68,7 +68,7 @@ for (const theme of ["dark", "light"] as const) {
     test("the library, its trash and its dialogs", async ({ page, account }) => {
       await createDocument(account.id, { markdown: "# Informe final" });
       await createDocument(account.id, { markdown: "# Apuntes" });
-      await page.goto("/documents");
+      await page.goto("/texflow/documents");
       await expect(page.getByRole("link", { name: "Informe final" })).toBeVisible();
       await audit(page);
 

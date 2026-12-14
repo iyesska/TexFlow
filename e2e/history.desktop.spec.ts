@@ -6,12 +6,12 @@ const history = (page: Page) =>
   page.getByRole("dialog", { name: "Historial de versiones" });
 
 async function storedMarkdown(page: Page, id: string): Promise<string> {
-  const response = await page.request.get(`/api/documents/${id}`);
+  const response = await page.request.get(`/texflow/api/documents/${id}`);
   return (await response.json()).document.markdown;
 }
 
 async function versionLabels(page: Page, id: string): Promise<string[]> {
-  const response = await page.request.get(`/api/documents/${id}/versions`);
+  const response = await page.request.get(`/texflow/api/documents/${id}/versions`);
   const { versions } = (await response.json()) as {
     versions: { kind: string; label: string | null }[];
   };

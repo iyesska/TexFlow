@@ -11,3 +11,9 @@ export const E2E_AUTH_SECRET = "e2e-secret-for-playwright-only-0123456789abcdef"
 
 export const E2E_PORT = Number(process.env.E2E_PORT ?? 3200);
 export const E2E_BASE_URL = `http://127.0.0.1:${E2E_PORT}`;
+
+/**
+ * The base path next.config.ts serves the application under. Playwright resolves a
+ * path that starts with `/` against the origin, so the tests spell it out.
+ */
+export const E2E_BASE_PATH = "/texflow";

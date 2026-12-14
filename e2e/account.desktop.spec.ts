@@ -14,7 +14,7 @@ test("sends a signed-out visitor to sign in, then on to the page they asked for"
   const account = await createAccount({ password: PASSWORD });
   const id = await createDocument(account.id, { markdown: "# Mi informe\n\nTexto." });
 
-  await page.goto(`/documents/${id}`);
+  await page.goto(`/texflow/documents/${id}`);
   await expect(page).toHaveURL(/\/login\?callbackUrl=/);
   await emailField(page).fill(account.email.toUpperCase());
   await passwordField(page).fill(PASSWORD);
@@ -28,7 +28,7 @@ test("says when the email or the password is wrong, and keeps the email", async 
   page,
 }) => {
   const account = await createAccount({ password: PASSWORD });
-  await page.goto("/login");
+  await page.goto("/texflow/login");
   await emailField(page).fill(account.email);
   await passwordField(page).fill("no-es-la-clave");
   await page.getByRole("button", { name: "Iniciar sesión" }).click();
@@ -41,7 +41,7 @@ test("says when the email or the password is wrong, and keeps the email", async 
 });
 
 test("checks the sign-up form before sending it anywhere", async ({ page }) => {
-  await page.goto("/signup");
+  await page.goto("/texflow/signup");
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page.getByText("Escribe tu nombre.")).toBeVisible();
   await expect(page.getByText("Escribe una dirección de correo válida.")).toBeVisible();
@@ -51,7 +51,7 @@ test("checks the sign-up form before sending it anywhere", async ({ page }) => {
 });
 
 test("creates an account that starts with a first document", async ({ page }) => {
-  await page.goto("/signup");
+  await page.goto("/texflow/signup");
   await page.getByRole("textbox", { name: "Nombre" }).fill("Lucía Pérez");
   await emailField(page).fill(`alta-${Date.now()}@texflow.test`);
   await passwordField(page).fill(PASSWORD);
@@ -67,13 +67,13 @@ test("signs out, after which the documents are out of reach", async ({
   page,
   account,
 }) => {
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
   await page.getByRole("button", { name: "Tu cuenta" }).click();
   await expect(page.getByRole("menu")).toContainText(account.email);
   await page.getByRole("menuitem", { name: "Cerrar sesión" }).click();
 
   await expect(page).toHaveURL(/\/login$/);
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
   await expect(page).toHaveURL(/\/login\?callbackUrl=/);
 });
 
@@ -82,6 +82,6 @@ test("takes a signed-in visitor of the sign-in page to their documents", async (
   account,
 }) => {
   void account;
-  await page.goto("/login");
+  await page.goto("/texflow/login");
   await expect(page).toHaveURL(/\/documents$/);
 });

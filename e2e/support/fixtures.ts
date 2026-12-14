@@ -64,7 +64,7 @@ export const test = base.extend<Fixtures>({
         ...(options.settings ? { settings: options.settings } : {}),
         ...(options.bibliography ? { bibliography: options.bibliography } : {}),
       });
-      await page.goto(`/documents/${id}`);
+      await page.goto(`/texflow/documents/${id}`);
       return id;
     });
   },

@@ -8,7 +8,7 @@ const KNUTH =
   "@book{knuth1984, author = {Knuth, Donald E.}, title = {The {\\TeX}book}, publisher = {Addison-Wesley}, year = {1984}}";
 
 async function storedBibliography(page: Page, id: string): Promise<string> {
-  const response = await page.request.get(`/api/documents/${id}`);
+  const response = await page.request.get(`/texflow/api/documents/${id}`);
   return (await response.json()).document.bibliography;
 }
 

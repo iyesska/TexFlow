@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 import {
   E2E_AUTH_SECRET,
+  E2E_BASE_PATH,
   E2E_BASE_URL,
   E2E_DATABASE_URL,
   E2E_PORT,
@@ -29,7 +30,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `pnpm build && pnpm start --port ${E2E_PORT}`,
-    url: `${E2E_BASE_URL}/login`,
+    url: `${E2E_BASE_URL}${E2E_BASE_PATH}/login`,
     // A server already on the port is reused only outside CI, and only one started
     // for these tests: it must use the test database and secret below.
     reuseExistingServer: !process.env.CI,

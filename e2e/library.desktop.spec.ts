@@ -26,7 +26,7 @@ test("lists the account's documents, most recently changed first", async ({
     updatedAt: new Date(Date.now() - 60 * 60 * 1000),
   });
   await createDocument(account.id, { markdown: "# Segundo" });
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
 
   await expect.poll(() => titles(page)).toEqual(["Segundo", "Primero"]);
   await page.getByRole("link", { name: "Primero" }).click();
@@ -39,7 +39,7 @@ test("welcomes an empty account with the templates to start from", async ({
   account,
 }) => {
   void account;
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
   await expect(
     page.getByRole("heading", { name: "Aún no tienes documentos" }),
   ).toBeVisible();
@@ -56,7 +56,7 @@ test("welcomes an empty account with the templates to start from", async ({
 test("creates a document in the folder on screen", async ({ page, account }) => {
   await createFolder(account.id, "Tesis");
   await createDocument(account.id, { markdown: "# Otro" });
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
   await folders(page)
     .getByRole("button", { name: /^Tesis \d/ })
     .click();
@@ -79,7 +79,7 @@ test("organizes documents in folders, and keeps them when a folder goes", async 
   account,
 }) => {
   await createDocument(account.id, { markdown: "# Capítulo 1" });
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
 
   await folders(page).getByRole("button", { name: "Nueva carpeta" }).click();
   await page.getByRole("textbox", { name: "Nombre de la carpeta" }).fill("Tesis");
@@ -115,7 +115,7 @@ test("organizes documents in folders, and keeps them when a folder goes", async 
 
 test("renames, duplicates and deletes documents", async ({ page, account }) => {
   await createDocument(account.id, { markdown: "# Borrador" });
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
 
   await actOn(page, "Borrador", "Cambiar nombre…");
   await page.getByRole("textbox", { name: "Nombre" }).fill("Versión final");
@@ -147,7 +147,7 @@ test("keeps deleted documents in the trash, to restore or delete for good", asyn
   await createDocument(account.id, { markdown: "# Apuntes" });
   await createDocument(account.id, { markdown: "# Borrador viejo" });
   await createDocument(account.id, { markdown: "# Notas sueltas" });
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
   for (const title of ["Apuntes", "Borrador viejo", "Notas sueltas"]) {
     await actOn(page, title, "Mover a la papelera");
     await expect(row(page, title)).toBeHidden();
@@ -192,7 +192,7 @@ test("finds documents by title, regardless of accents and case", async ({
 }) => {
   await createDocument(account.id, { markdown: "# Análisis de datos" });
   await createDocument(account.id, { markdown: "# Apuntes" });
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
 
   // "/" jumps to the search once the page has come to life.
   const search = page.getByRole("searchbox", { name: "Buscar documentos por título" });
@@ -212,13 +212,13 @@ test("never shows or opens another account's documents", async ({ page, account 
   const stranger = await createAccount();
   const id = await createDocument(stranger.id, { markdown: "# Privado" });
 
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
   await expect(page.getByRole("link", { name: "Privado" })).toHaveCount(0);
-  await page.goto(`/documents/${id}`);
+  await page.goto(`/texflow/documents/${id}`);
   await expect(
     page.getByRole("heading", { name: "Esta página no existe" }),
   ).toBeVisible();
-  const response = await page.request.get(`/api/documents/${id}`);
+  const response = await page.request.get(`/texflow/api/documents/${id}`);
   expect(response.status()).toBe(404);
 });
 
@@ -239,7 +239,7 @@ test("imports the document this browser kept before accounts existed", async ({
       }),
     );
   });
-  await page.goto("/documents");
+  await page.goto("/texflow/documents");
   await expect(page.getByText("Este navegador guarda «Mi tesis»")).toBeVisible();
   await page.getByRole("button", { name: "Importar" }).click();
 
