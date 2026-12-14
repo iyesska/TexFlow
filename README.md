@@ -285,6 +285,10 @@ For end-to-end tests on a fresh machine:
 pnpm exec playwright install chromium
 ```
 
+Installation problems — a missing environment variable, an old Pandoc, PDF compilation,
+a busy port, the test databases — are covered in
+[`docs/troubleshooting.md`](docs/troubleshooting.md).
+
 ## Architecture
 
 TexFlow is a single Next.js application with three layers that do not mix:
