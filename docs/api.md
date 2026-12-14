@@ -4,7 +4,9 @@ TexFlow has no public API for third parties: these are the routes the browser us
 are documented because they are the contract between the editor and the server, and
 because they are the easiest way to see how the application is put together.
 
-All of them live under `src/app/api`. Error messages are in Spanish, like the interface.
+All of them live under `src/app/api`. The application is served under the `/texflow`
+base path, so every URL below is reached with that prefix: `/texflow/api/convert`, for
+example. Error messages are in Spanish, like the interface.
 
 ## Conventions
 

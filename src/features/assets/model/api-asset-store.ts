@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { assetSchema, ASSET_UPLOAD_FIELD } from "@/contracts/documents";
+import { appPath } from "@/lib/app-path";
 import { callApi } from "@/lib/api-client";
 
 import type { AssetStore } from "./asset-library";
@@ -10,7 +11,7 @@ const uploadedSchema = z.object({ asset: assetSchema });
 /** The images of a document, kept by the API at /api/documents/:id/assets. */
 export function createApiAssetStore(documentId: string): AssetStore {
   const base = `/api/documents/${documentId}/assets`;
-  const url = (name: string) => `${base}/${encodeURIComponent(name)}`;
+  const url = (name: string) => appPath(`${base}/${encodeURIComponent(name)}`);
 
   return {
     url,

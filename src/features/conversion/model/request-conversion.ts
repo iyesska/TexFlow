@@ -2,6 +2,7 @@ import type { z } from "zod";
 
 import type { ConversionError, ConversionFailure } from "@/contracts/conversion";
 import { LIMITS } from "@/config/limits";
+import { appPath } from "@/lib/app-path";
 
 const failure = (error: ConversionError): ConversionFailure => ({ ok: false, error });
 
@@ -25,7 +26,7 @@ export async function requestConversion<Schema extends z.ZodType>(
 
   let payload: unknown;
   try {
-    const response = await fetch(url, {
+    const response = await fetch(appPath(url), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

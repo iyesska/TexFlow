@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { COMPILE_WARNINGS_HEADER } from "@/contracts/compilation";
+import { appPath } from "@/lib/app-path";
 import { DEFAULT_SETTINGS } from "@/templates/catalog";
 
 import { requestCompilation } from "./request-compilation";
@@ -33,7 +34,7 @@ describe("requestCompilation", () => {
 
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     const form = init.body as FormData;
-    expect(url).toBe("/api/compile");
+    expect(url).toBe(appPath("/api/compile"));
     expect(form.get("markdown")).toBe("# Hola");
     expect(form.get("documentId")).toBe("doc12345");
     expect(form.getAll("image")).toEqual([]);

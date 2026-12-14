@@ -1,15 +1,9 @@
-/** The path Next.js serves the application under (see `basePath` in next.config.ts). */
-const BASE_PATH = "/texflow";
+import { APP_BASE_PATH } from "@/lib/app-path";
 
 /** Where a signed-in user lands when nothing else was asked for. */
-export const HOME_PATH = `${BASE_PATH}/documents`;
+export const HOME_PATH = `${APP_BASE_PATH}/documents`;
 
-const DOCUMENT_PATH = /^\/(?:texflow\/)?documents(?:\/[a-z0-9]{8,40})?\/?$/;
-
-/** `path` inside the base path: a redirect that leaves it out lands on a 404. */
-function withinBasePath(path: string): string {
-  return path.startsWith(`${BASE_PATH}/`) ? path : `${BASE_PATH}${path}`;
-}
+const DOCUMENT_PATH = /^\/documents(?:\/[a-z0-9]{8,40})?\/?$/;
 
 /** The path of `raw`: as it is when it is one, or taken from an absolute http(s) URL. */
 function pathOf(raw: string): string | null {
@@ -22,6 +16,11 @@ function pathOf(raw: string): string | null {
   }
 }
 
+/** `path` inside the base path: a redirect that leaves it out lands on a 404. */
+function withinBasePath(path: string): string {
+  return path.startsWith(`${APP_BASE_PATH}/`) ? path : `${APP_BASE_PATH}${path}`;
+}
+
 /**
  * Where to send someone after they sign in: one of this application's document
  * pages. `raw` is a path, or the absolute URL Auth.js passes along; only its path is
@@ -30,5 +29,9 @@ function pathOf(raw: string): string | null {
 export function safeNextPath(raw: unknown): string {
   if (typeof raw !== "string") return HOME_PATH;
   const path = pathOf(raw);
-  return path !== null && DOCUMENT_PATH.test(path) ? withinBasePath(path) : HOME_PATH;
+  if (path === null) return HOME_PATH;
+  const relative = path.startsWith(`${APP_BASE_PATH}/`)
+    ? path.slice(APP_BASE_PATH.length)
+    : path;
+  return DOCUMENT_PATH.test(relative) ? withinBasePath(relative) : HOME_PATH;
 }

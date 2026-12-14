@@ -1,6 +1,7 @@
 import type { z } from "zod";
 
 import { documentErrorSchema, type DocumentErrorCode } from "@/contracts/documents";
+import { appPath } from "@/lib/app-path";
 
 /**
  * Calls the application's own JSON API from the browser. Always resolves: network
@@ -56,7 +57,7 @@ export async function callApi<Value>(
 ): Promise<ApiResult<Value | null>> {
   let response: Response;
   try {
-    response = await fetch(url, {
+    response = await fetch(appPath(url), {
       method: options.method,
       headers: options.json === undefined ? {} : { "content-type": "application/json" },
       body: options.json === undefined ? options.body : JSON.stringify(options.json),

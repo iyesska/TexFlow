@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { APP_BASE_PATH } from "./src/lib/app-path";
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -8,7 +10,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  basePath: "/texflow",
+  basePath: APP_BASE_PATH,
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

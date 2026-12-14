@@ -6,6 +6,7 @@ import {
   type CompileFailure,
   type Diagnostic,
 } from "@/contracts/compilation";
+import { appPath } from "@/lib/app-path";
 import type { DocumentSettings } from "@/templates/settings";
 
 export type CompilationOutcome =
@@ -53,7 +54,11 @@ export async function requestCompilation(
 
   let response: Response;
   try {
-    response = await fetch("/api/compile", { method: "POST", body: form, signal });
+    response = await fetch(appPath("/api/compile"), {
+      method: "POST",
+      body: form,
+      signal,
+    });
   } catch {
     return failure({
       code: "unavailable",
