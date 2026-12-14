@@ -2,7 +2,6 @@
 
 import { LoaderCircle } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
 
 import { GitHubMark } from "@/components/brand/github-mark";
@@ -18,12 +17,6 @@ import {
 import { Field, PasswordField } from "./field";
 
 const INITIAL: AccountFormState = {};
-
-/** Where to go once signed in, as the proxy or a link asked. The server checks it. */
-function useNextPath(): string {
-  const params = useSearchParams();
-  return params.get("next") ?? params.get("callbackUrl") ?? "";
-}
 
 function FormError({ message }: { message: string | undefined }) {
   if (!message) return null;
@@ -110,9 +103,14 @@ function OtherPage({
   );
 }
 
-export function SignInForm({ offersGitHub }: { offersGitHub: boolean }) {
+export function SignInForm({
+  offersGitHub,
+  next,
+}: {
+  offersGitHub: boolean;
+  next: string;
+}) {
   const [state, action, pending] = useActionState(signInWithPassword, INITIAL);
-  const next = useNextPath();
   return (
     <div className="grid gap-5">
       {offersGitHub ? <GitHubOption next={next} /> : null}
