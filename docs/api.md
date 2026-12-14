@@ -24,18 +24,18 @@ All of them live under `src/app/api`. Error messages are in Spanish, like the in
   { "ok": false, "error": { "code": "conflict", "message": "...", "revision": 42 } }
   ```
 
-  | Code | HTTP | Meaning |
-  | --- | --- | --- |
-  | `invalid-request` | 400 | Not valid JSON, or a field does not match its schema |
-  | `too-large` | 413 | Content over the size limit |
-  | `unauthorized` | 401 | No session |
-  | `not-found` | 404 | No such document, folder, image or version for this user |
-  | `conflict` | 409 | The document changed since the revision that was edited |
-  | `name-taken` | 409 | A folder with that name already exists |
-  | `folder-not-found` | 422 | The target folder does not exist |
-  | `unsupported-type` | 415 | Not a PNG or JPEG |
-  | `too-many` | 422 | Account, folder or image limit reached |
-  | `rate-limited` | 429 | Too many requests in a row |
+  | Code               | HTTP | Meaning                                                  |
+  | ------------------ | ---- | -------------------------------------------------------- |
+  | `invalid-request`  | 400  | Not valid JSON, or a field does not match its schema     |
+  | `too-large`        | 413  | Content over the size limit                              |
+  | `unauthorized`     | 401  | No session                                               |
+  | `not-found`        | 404  | No such document, folder, image or version for this user |
+  | `conflict`         | 409  | The document changed since the revision that was edited  |
+  | `name-taken`       | 409  | A folder with that name already exists                   |
+  | `folder-not-found` | 422  | The target folder does not exist                         |
+  | `unsupported-type` | 415  | Not a PNG or JPEG                                        |
+  | `too-many`         | 422  | Account, folder or image limit reached                   |
+  | `rate-limited`     | 429  | Too many requests in a row                               |
 
 ## Conversion
 
@@ -68,20 +68,23 @@ Success (`200`):
 Error:
 
 ```json
-{ "ok": false, "error": { "code": "syntax", "message": "...", "detail": "...", "line": 2 } }
+{
+  "ok": false,
+  "error": { "code": "syntax", "message": "...", "detail": "...", "line": 2 }
+}
 ```
 
-| Code | HTTP | Meaning |
-| --- | --- | --- |
-| `invalid-request` | 400 | Not valid JSON, or missing fields |
-| `too-large` | 413 | Document over the maximum size |
-| `syntax` | 422 | Error in the YAML metadata block |
-| `limit-exceeded` | 422 | Time, memory or output limit reached |
-| `busy` | 503 | Too many conversions at once |
-| `unavailable` | 503 | Pandoc is not installed or could not run |
-| `failed` | 500 | Pandoc failed for another reason |
-| `unauthorized` | 401 | No session |
-| `rate-limited` | 429 | Too many requests from this account |
+| Code              | HTTP | Meaning                                  |
+| ----------------- | ---- | ---------------------------------------- |
+| `invalid-request` | 400  | Not valid JSON, or missing fields        |
+| `too-large`       | 413  | Document over the maximum size           |
+| `syntax`          | 422  | Error in the YAML metadata block         |
+| `limit-exceeded`  | 422  | Time, memory or output limit reached     |
+| `busy`            | 503  | Too many conversions at once             |
+| `unavailable`     | 503  | Pandoc is not installed or could not run |
+| `failed`          | 500  | Pandoc failed for another reason         |
+| `unauthorized`    | 401  | No session                               |
+| `rate-limited`    | 429  | Too many requests from this account      |
 
 ### `POST /api/preview`
 
@@ -104,12 +107,12 @@ not safe to insert as is**: the client sanitises it before rendering.
 
 Compiles the document to PDF. The request is `multipart/form-data`:
 
-| Field | Content |
-| --- | --- |
-| `markdown` | The document |
-| `documentId` | A document of the account: its stored images are used. Optional |
-| `image` | One file per image, named as the Markdown refers to it. Repeatable |
-| `settings` | The design settings, as JSON. Optional |
+| Field        | Content                                                            |
+| ------------ | ------------------------------------------------------------------ |
+| `markdown`   | The document                                                       |
+| `documentId` | A document of the account: its stored images are used. Optional    |
+| `image`      | One file per image, named as the Markdown refers to it. Repeatable |
+| `settings`   | The design settings, as JSON. Optional                             |
 
 Success (`200`): the PDF (`application/pdf`). LaTeX warnings travel in the
 `X-Texflow-Warnings` header, as URL-encoded JSON.
@@ -279,20 +282,20 @@ save. Success returns the restored document and the version that was kept.
 
 ## Folders
 
-| Method and path | What it does |
-| --- | --- |
-| `GET /api/folders` | The user's folders, by name, with how many documents each holds |
-| `POST /api/folders` | Creates a folder. `{ "name": "..." }`, unique per user, up to 60 characters |
-| `PATCH /api/folders/{id}` | Renames a folder |
-| `DELETE /api/folders/{id}` | Deletes a folder. Its documents stay, outside any folder |
+| Method and path            | What it does                                                                |
+| -------------------------- | --------------------------------------------------------------------------- |
+| `GET /api/folders`         | The user's folders, by name, with how many documents each holds             |
+| `POST /api/folders`        | Creates a folder. `{ "name": "..." }`, unique per user, up to 60 characters |
+| `PATCH /api/folders/{id}`  | Renames a folder                                                            |
+| `DELETE /api/folders/{id}` | Deletes a folder. Its documents stay, outside any folder                    |
 
 ## Trash
 
-| Method and path | What it does |
-| --- | --- |
-| `GET /api/trash` | The documents in the trash, most recently deleted first |
-| `DELETE /api/trash` | Empties the trash for good |
-| `DELETE /api/trash/{id}` | Deletes one document for good, with its images and history |
+| Method and path                | What it does                                                             |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| `GET /api/trash`               | The documents in the trash, most recently deleted first                  |
+| `DELETE /api/trash`            | Empties the trash for good                                               |
+| `DELETE /api/trash/{id}`       | Deletes one document for good, with its images and history               |
 | `POST /api/trash/{id}/restore` | Takes a document out of the trash, back to its folder if it still exists |
 
 ## Accounts

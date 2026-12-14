@@ -157,30 +157,30 @@ A live instance runs at <https://yesska.org/texflow>.
 
 ## Screenshots
 
-| | |
-| --- | --- |
-| [<img src="docs/screenshots/fase-6-plantillas.png" alt="Template library and page settings" width="460">](docs/screenshots/fase-6-plantillas.png)<br>Template library: page, margins, fonts, leading. | [<img src="docs/screenshots/fase-5-pdf.png" alt="Compiled PDF next to the Markdown editor" width="460">](docs/screenshots/fase-5-pdf.png)<br>The compiled PDF, page by page. |
+|                                                                                                                                                                                                                       |                                                                                                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [<img src="docs/screenshots/fase-6-plantillas.png" alt="Template library and page settings" width="460">](docs/screenshots/fase-6-plantillas.png)<br>Template library: page, margins, fonts, leading.                 | [<img src="docs/screenshots/fase-5-pdf.png" alt="Compiled PDF next to the Markdown editor" width="460">](docs/screenshots/fase-5-pdf.png)<br>The compiled PDF, page by page.                               |
 | [<img src="docs/screenshots/fase-7-biblioteca.png" alt="Document library with folders and template thumbnails" width="460">](docs/screenshots/fase-7-biblioteca.png)<br>Library with folders and template thumbnails. | [<img src="docs/screenshots/fase-8-historial.png" alt="Version history with a word-level diff" width="460">](docs/screenshots/fase-8-historial.png)<br>History: a version diffed against the current text. |
 
 More in [`docs/screenshots`](docs/screenshots).
 
 ## Stack
 
-| Area | Technology |
-| --- | --- |
-| Framework | Next.js 16 (App Router, Cache Components), React 19 |
-| Language | TypeScript, strict |
-| Styling | Tailwind CSS 4, shadcn/ui (Radix), Lucide |
-| Validation | Zod |
-| Tests | Vitest, Testing Library, Playwright, axe |
-| Editor | CodeMirror 6 |
-| Conversion | Pandoc |
-| Math | KaTeX |
-| PDF | Tectonic |
-| Persistence | PostgreSQL 16, Prisma |
-| Auth | Auth.js |
-| Citations | Pandoc citeproc with CSL styles |
-| Diffs | jsdiff |
+| Area        | Technology                                          |
+| ----------- | --------------------------------------------------- |
+| Framework   | Next.js 16 (App Router, Cache Components), React 19 |
+| Language    | TypeScript, strict                                  |
+| Styling     | Tailwind CSS 4, shadcn/ui (Radix), Lucide           |
+| Validation  | Zod                                                 |
+| Tests       | Vitest, Testing Library, Playwright, axe            |
+| Editor      | CodeMirror 6                                        |
+| Conversion  | Pandoc                                              |
+| Math        | KaTeX                                               |
+| PDF         | Tectonic                                            |
+| Persistence | PostgreSQL 16, Prisma                               |
+| Auth        | Auth.js                                             |
+| Citations   | Pandoc citeproc with CSL styles                     |
+| Diffs       | jsdiff                                              |
 
 ## Requirements
 
@@ -233,42 +233,42 @@ The application is served at <http://localhost:3000>.
 
 ### Environment variables
 
-| Variable | Description | Default |
-| --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | Public URL of the application | `http://localhost:3000` |
-| `DATABASE_URL` | PostgreSQL connection. Required | |
-| `AUTH_SECRET` | Signs sessions; 32 characters or more. Required | |
-| `AUTH_URL` | Public address, for Auth.js | |
-| `AUTH_TRUST_HOST` | `true` behind a proxy that sets the `Host` header | |
-| `AUTH_GITHUB_ID` | GitHub sign-in (with `AUTH_GITHUB_SECRET`) | |
-| `PANDOC_PATH` | Pandoc executable | `pandoc` |
-| `TECTONIC_PATH` | Tectonic executable | `tectonic` |
-| `TECTONIC_CACHE_DIR` | LaTeX package cache | `/var/cache/texflow/tectonic` |
-| `SANDBOX_ISOLATION` | `required` refuses to compile without isolation; `disabled` allows it | `required` |
-| `TEST_DATABASE_URL` | Database for the unit tests | `.../texflow_test` |
-| `E2E_DATABASE_URL` | Database for the end-to-end tests | `.../texflow_e2e` |
-| `E2E_PORT` | Port of the end-to-end test server | `3200` |
+| Variable              | Description                                                           | Default                       |
+| --------------------- | --------------------------------------------------------------------- | ----------------------------- |
+| `NEXT_PUBLIC_APP_URL` | Public URL of the application                                         | `http://localhost:3000`       |
+| `DATABASE_URL`        | PostgreSQL connection. Required                                       |                               |
+| `AUTH_SECRET`         | Signs sessions; 32 characters or more. Required                       |                               |
+| `AUTH_URL`            | Public address, for Auth.js                                           |                               |
+| `AUTH_TRUST_HOST`     | `true` behind a proxy that sets the `Host` header                     |                               |
+| `AUTH_GITHUB_ID`      | GitHub sign-in (with `AUTH_GITHUB_SECRET`)                            |                               |
+| `PANDOC_PATH`         | Pandoc executable                                                     | `pandoc`                      |
+| `TECTONIC_PATH`       | Tectonic executable                                                   | `tectonic`                    |
+| `TECTONIC_CACHE_DIR`  | LaTeX package cache                                                   | `/var/cache/texflow/tectonic` |
+| `SANDBOX_ISOLATION`   | `required` refuses to compile without isolation; `disabled` allows it | `required`                    |
+| `TEST_DATABASE_URL`   | Database for the unit tests                                           | `.../texflow_test`            |
+| `E2E_DATABASE_URL`    | Database for the end-to-end tests                                     | `.../texflow_e2e`             |
+| `E2E_PORT`            | Port of the end-to-end test server                                    | `3200`                        |
 
 Variables are validated with Zod in `src/config/env.ts`; the application refuses to start
 with an invalid value.
 
 ### Commands
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Development server |
-| `pnpm build` | Production build |
-| `pnpm start` | Serve the production build |
-| `pnpm lint` | ESLint |
-| `pnpm typecheck` | Generate route types and run `tsc` |
-| `pnpm format` | Format with Prettier |
-| `pnpm test` | Unit tests (Vitest) |
-| `pnpm test:e2e` | End-to-end tests (Playwright; builds and serves the app) |
-| `pnpm check` | Lint, types, formatting and unit tests |
-| `pnpm db:migrate` | Create a migration from `prisma/schema.prisma` |
-| `pnpm db:deploy` | Apply pending migrations |
-| `pnpm db:seed` | Create the development account |
-| `pnpm db:studio` | Open Prisma Studio |
+| Command           | What it does                                             |
+| ----------------- | -------------------------------------------------------- |
+| `pnpm dev`        | Development server                                       |
+| `pnpm build`      | Production build                                         |
+| `pnpm start`      | Serve the production build                               |
+| `pnpm lint`       | ESLint                                                   |
+| `pnpm typecheck`  | Generate route types and run `tsc`                       |
+| `pnpm format`     | Format with Prettier                                     |
+| `pnpm test`       | Unit tests (Vitest)                                      |
+| `pnpm test:e2e`   | End-to-end tests (Playwright; builds and serves the app) |
+| `pnpm check`      | Lint, types, formatting and unit tests                   |
+| `pnpm db:migrate` | Create a migration from `prisma/schema.prisma`           |
+| `pnpm db:deploy`  | Apply pending migrations                                 |
+| `pnpm db:seed`    | Create the development account                           |
+| `pnpm db:studio`  | Open Prisma Studio                                       |
 
 The tests use their own databases, which they create and drop accounts in: `texflow_test`
 for unit tests and `texflow_e2e` for end-to-end tests. Create them once; migrations are
@@ -293,12 +293,12 @@ a busy port, the test databases — are covered in
 
 TexFlow is a single Next.js application with three layers that do not mix:
 
-| Layer | Location | Responsibility |
-| --- | --- | --- |
-| Routes | `src/app` | Layouts, pages and route handlers. Validate input, then delegate. |
-| Features | `src/features/*` | UI for each area, its hooks and one pure model per feature. |
-| Server | `src/server/*` | Business logic without React: conversion, compilation, sandbox, data. |
-| Actions | `src/actions` | Server Actions for accounts: sign in, sign up, sign out. |
+| Layer    | Location         | Responsibility                                                        |
+| -------- | ---------------- | --------------------------------------------------------------------- |
+| Routes   | `src/app`        | Layouts, pages and route handlers. Validate input, then delegate.     |
+| Features | `src/features/*` | UI for each area, its hooks and one pure model per feature.           |
+| Server   | `src/server/*`   | Business logic without React: conversion, compilation, sandbox, data. |
+| Actions  | `src/actions`    | Server Actions for accounts: sign in, sign up, sign out.              |
 
 Rules:
 
@@ -323,16 +323,16 @@ that account's documents: another account's document answers `404`, as if it did
 exist. Mutating routes also require the request to come from the application itself (the
 `Origin` header) and count against a per-user limit (`429` when exceeded).
 
-| Method and path | What it does |
-| --- | --- |
-| `POST /api/convert` | Markdown to LaTeX, standalone or body only |
-| `POST /api/preview` | Markdown to an HTML fragment for the preview |
-| `POST /api/compile` | Markdown (and images) to a PDF |
-| `GET, POST /api/documents` | List and create documents |
-| `GET, PATCH, DELETE /api/documents/{id}` | Read, save and delete one document |
-| `GET, POST /api/folders` | List and create folders |
-| `PATCH, DELETE /api/folders/{id}` | Rename, move and delete a folder |
-| `POST /api/images` | Upload an image for a document |
+| Method and path                          | What it does                                 |
+| ---------------------------------------- | -------------------------------------------- |
+| `POST /api/convert`                      | Markdown to LaTeX, standalone or body only   |
+| `POST /api/preview`                      | Markdown to an HTML fragment for the preview |
+| `POST /api/compile`                      | Markdown (and images) to a PDF               |
+| `GET, POST /api/documents`               | List and create documents                    |
+| `GET, PATCH, DELETE /api/documents/{id}` | Read, save and delete one document           |
+| `GET, POST /api/folders`                 | List and create folders                      |
+| `PATCH, DELETE /api/folders/{id}`        | Rename, move and delete a folder             |
+| `POST /api/images`                       | Upload an image for a document               |
 
 `POST /api/convert`:
 
@@ -351,20 +351,23 @@ exist. Mutating routes also require the request to come from the application its
 Errors share one shape across the conversion routes:
 
 ```json
-{ "ok": false, "error": { "code": "syntax", "message": "...", "detail": "...", "line": 2 } }
+{
+  "ok": false,
+  "error": { "code": "syntax", "message": "...", "detail": "...", "line": 2 }
+}
 ```
 
-| Code | HTTP | Meaning |
-| --- | --- | --- |
-| `invalid-request` | 400 | Not valid JSON, or missing fields |
-| `too-large` | 413 | Document over the size limit |
-| `syntax` | 422 | Error in the YAML metadata block |
-| `limit-exceeded` | 422 | Time, memory or output limit reached |
-| `busy` | 503 | Too many conversions at once |
-| `unavailable` | 503 | Pandoc is not installed or could not run |
-| `failed` | 500 | Pandoc failed for another reason |
-| `unauthorized` | 401 | No session |
-| `rate-limited` | 429 | Too many requests from this account |
+| Code              | HTTP | Meaning                                  |
+| ----------------- | ---- | ---------------------------------------- |
+| `invalid-request` | 400  | Not valid JSON, or missing fields        |
+| `too-large`       | 413  | Document over the size limit             |
+| `syntax`          | 422  | Error in the YAML metadata block         |
+| `limit-exceeded`  | 422  | Time, memory or output limit reached     |
+| `busy`            | 503  | Too many conversions at once             |
+| `unavailable`     | 503  | Pandoc is not installed or could not run |
+| `failed`          | 500  | Pandoc failed for another reason         |
+| `unauthorized`    | 401  | No session                               |
+| `rate-limited`    | 429  | Too many requests from this account      |
 
 `POST /api/compile` takes `multipart/form-data` (`markdown`, optional `documentId`,
 repeated `image`, optional `settings` as JSON) and answers with the PDF or a `422` with
