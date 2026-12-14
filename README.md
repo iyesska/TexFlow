@@ -398,6 +398,50 @@ Para los tests end-to-end en una máquina nueva:
 pnpm exec playwright install chromium
 ```
 
+## Solución de problemas
+
+Problemas frecuentes al instalar o ejecutar TexFlow, con su causa y su solución.
+
+### La aplicación no arranca por una variable de entorno
+
+**Síntoma:** `pnpm dev` termina con un error de validación y la aplicación no levanta.
+
+**Causa:** `src/config/env.ts` valida las variables con Zod al arrancar. Si falta `DATABASE_URL` o `AUTH_SECRET`, el proceso se detiene en lugar de arrancar a medias.
+
+**Solución:** copia `.env.example.local` a `.env.local` y rellena las dos variables. `AUTH_SECRET` necesita 32 caracteres o más; puedes generarlo con `openssl rand -base64 32`.
+
+### Pandoc no se encuentra o es anterior a la versión 3.1
+
+**Síntoma:** la conversión a LaTeX responde `unavailable` (503) y el panel indica que Pandoc no está disponible.
+
+**Causa:** el ejecutable de `PANDOC_PATH` no existe, no está en el `PATH` o es una versión anterior a la 3.1.
+
+**Solución:** instala Pandoc 3.1 o superior (`sudo apt-get install pandoc` en Debian y Ubuntu, `brew install pandoc` en macOS), comprueba la versión con `pandoc --version` y, si el ejecutable está en otra ruta, ajústala en `PANDOC_PATH`.
+
+### La compilación a PDF no está disponible
+
+**Síntoma:** al compilar, la aplicación responde que la compilación no está disponible.
+
+**Causa:** el PDF necesita Tectonic y `bubblewrap`. En Windows y macOS no hay `bubblewrap`, y con `SANDBOX_ISOLATION=required` (el valor por defecto) la compilación se niega a ejecutarse sin aislamiento.
+
+**Solución:** usa la imagen Docker (`docker compose -f docker/compose.yaml up --build`) o ejecuta TexFlow en Linux con `bubblewrap` y Tectonic instalados (`sudo scripts/setup-tectonic.sh`). El resto de la aplicación funciona sin ellos.
+
+### El puerto 3000 está ocupado
+
+**Síntoma:** `pnpm dev` falla al arrancar con `EADDRINUSE: address already in use :::3000`.
+
+**Causa:** otro proceso (otra instancia de TexFlow u otro servidor de desarrollo) está usando el puerto 3000.
+
+**Solución:** cierra el proceso que lo ocupa o arranca en otro puerto con `pnpm exec next dev -p 3001`. Si cambias el puerto, actualiza `NEXT_PUBLIC_APP_URL` para que las rutas y Auth.js sigan apuntando al sitio correcto.
+
+### Los tests no encuentran sus bases de datos
+
+**Síntoma:** `pnpm test` o `pnpm test:e2e` fallan al conectar con `texflow_test` o `texflow_e2e`.
+
+**Causa:** son bases de datos separadas de la de desarrollo y hay que crearlas una vez; las migraciones se aplican solas antes de cada ejecución.
+
+**Solución:** créalas con `createdb texflow_test` y `createdb texflow_e2e`, o ajusta `TEST_DATABASE_URL` y `E2E_DATABASE_URL` si usas otro nombre o conexión.
+
 ## Estructura
 
 ```
