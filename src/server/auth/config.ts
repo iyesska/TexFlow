@@ -1,6 +1,6 @@
 import { CredentialsSignin, type NextAuthConfig } from "next-auth";
 
-import { appPath } from "@/lib/app-path";
+import { documentsUrl, signInUrl } from "./redirects";
 
 /**
  * The part of the Auth.js configuration that needs no database: enough to read a
@@ -30,12 +30,10 @@ export const authConfig = {
     authorized({ auth, request }) {
       const { pathname, href, origin } = request.nextUrl;
       if (ACCOUNT_PAGES.has(pathname) && auth?.user) {
-        return Response.redirect(new URL(appPath("/documents"), origin));
+        return Response.redirect(documentsUrl(origin));
       }
       if (PROTECTED.test(pathname) && !auth?.user) {
-        const signIn = new URL(appPath("/login"), origin);
-        signIn.searchParams.set("callbackUrl", href);
-        return Response.redirect(signIn);
+        return Response.redirect(signInUrl(href, origin));
       }
       return true;
     },
