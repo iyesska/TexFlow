@@ -1,5 +1,7 @@
 import { CredentialsSignin, type NextAuthConfig } from "next-auth";
 
+import { appPath } from "@/lib/app-path";
+
 /**
  * The part of the Auth.js configuration that needs no database: enough to read a
  * session token. The proxy uses only this; ./index.ts adds the adapter and providers.
@@ -10,8 +12,9 @@ const ACCOUNT_PAGES = new Set(["/login", "/signup", "/texflow/login", "/texflow/
 const THIRTY_DAYS = 30 * 24 * 60 * 60;
 
 export const authConfig = {
-  // Without the base path: Auth.js resolves this against the origin and the proxy
-  // layer adds /texflow, so writing it here too produced /texflow/texflow/login.
+  // Auth.js resolves this against the app root. The proxy builds its own redirect with
+  // appPath(), because a rewritten request already carries /texflow in `pathname` and
+  // assigning `nextUrl.pathname` would drop it.
   pages: { signIn: "/login" },
   // Sign-in with a password requires session tokens rather than database sessions.
   session: { strategy: "jwt", maxAge: THIRTY_DAYS },
@@ -25,11 +28,16 @@ export const authConfig = {
   callbacks: {
     /** The proxy's optimistic check. Pages and API routes check the session again. */
     authorized({ auth, request }) {
-      const { pathname } = request.nextUrl;
+      const { pathname, href, origin } = request.nextUrl;
       if (ACCOUNT_PAGES.has(pathname) && auth?.user) {
-        return Response.redirect(new URL("/texflow/documents", request.nextUrl));
+        return Response.redirect(new URL(appPath("/documents"), origin));
       }
-      return PROTECTED.test(pathname) ? Boolean(auth?.user) : true;
+      if (PROTECTED.test(pathname) && !auth?.user) {
+        const signIn = new URL(appPath("/login"), origin);
+        signIn.searchParams.set("callbackUrl", href);
+        return Response.redirect(signIn);
+      }
+      return true;
     },
     jwt({ token, user }) {
       if (user?.id) token.sub = user.id;

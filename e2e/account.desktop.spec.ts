@@ -15,7 +15,7 @@ test("sends a signed-out visitor to sign in, then on to the page they asked for"
   const id = await createDocument(account.id, { markdown: "# Mi informe\n\nTexto." });
 
   await page.goto(`/texflow/documents/${id}`);
-  await expect(page).toHaveURL(/\/login\?callbackUrl=/);
+  await expect(page).toHaveURL(/\/texflow\/login\?callbackUrl=/);
   await emailField(page).fill(account.email.toUpperCase());
   await passwordField(page).fill(PASSWORD);
   await page.getByRole("button", { name: "Iniciar sesión" }).click();
@@ -74,7 +74,7 @@ test("signs out, after which the documents are out of reach", async ({
 
   await expect(page).toHaveURL(/\/login$/);
   await page.goto("/texflow/documents");
-  await expect(page).toHaveURL(/\/login\?callbackUrl=/);
+  await expect(page).toHaveURL(/\/texflow\/login\?callbackUrl=/);
 });
 
 test("takes a signed-in visitor of the sign-in page to their documents", async ({
